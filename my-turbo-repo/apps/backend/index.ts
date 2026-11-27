@@ -34,6 +34,7 @@ import {CreateUserSchema , CreateAvatarSchema} from "./types";
 import * as fs from "fs";
 //Explicitly set the apiVersion to 'v1beta' inside httpOptions
 import { GoogleGenAI } from "@google/genai";
+import { vedioGenerator } from "./video";
 
 const ai = new GoogleGenAI({
     apiKey: process.env.GOOGLE_API_KEY,
@@ -101,6 +102,16 @@ app.get("/api/v1/me", (req, res) => {
 // ==========================================
 
 app.post("/api/v1/video", (req, res) => {
+
+    // const videoPrompt = req.body.prompt;
+    // const imageUrls = req.body.imageUrls;
+
+    const videoPrompt = "Generate a cartoon vedio of the image";
+    const imageUrls = ["https://img.magnific.com/premium-photo/smiling-man-with-arms-crossed-denim-shirt_1295366-183098.jpg?semt=ais_hybrid&w=740&q=80"];
+    const outputPath = "./output/videos/video.mp4";
+
+    vedioGenerator(videoPrompt, imageUrls, outputPath)
+
     res.json({"Status": "200"});
 });
 
